@@ -1,1 +1,1 @@
-Welcome to the algorithm wiki!
+ㅁ
