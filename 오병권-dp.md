@@ -47,5 +47,53 @@ public class Main {
 </code>
 </pre>
 
+
 ***
+
+
+## 개인문제 - 가장 긴 감소하는 부분 수열
+
+<pre>
+<code>
+package com.company;
+
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.StringTokenizer;
+
+
+public class Main {
+    public static void main(String[] args) throws IOException {
+        //Init
+        BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
+        int size = Integer.parseInt(br.readLine());
+
+        int num[] = new int[size];
+        int dp[] = new int[size];
+        StringTokenizer tmp = new StringTokenizer(br.readLine());
+        int index = 0 ;
+        while(tmp.hasMoreTokens()){
+            num[index] = Integer.parseInt(tmp.nextToken());
+            dp[index] = 1;
+            index++;
+        }
+
+        //Logic
+        int result = 1;
+        for(int i = 0; i < size; i++) {
+            for (int j = 0; j < i; j++) {
+                //i기준으로 감소시에
+                if(num[i] < num[j]) {
+                    dp[i] = Math.max(dp[i], dp[j] + 1);
+                }
+
+                result = Math.max(result, dp[i]);
+            }
+        }
+        System.out.println(result);
+    }
+}
+</code>
+</pre>
 
