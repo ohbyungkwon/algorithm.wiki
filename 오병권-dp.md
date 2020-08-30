@@ -1,6 +1,6 @@
 # DP
 
-## 공통문제
+## 공통문제 - 암호코드
 
 <pre>
 <code>
@@ -46,3 +46,5 @@ public class Main {
 }
 </code>
 </pre>
+
+</hr>
