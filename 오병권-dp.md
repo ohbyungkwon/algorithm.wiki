@@ -2,8 +2,8 @@
 
 ## 공통문제
 
-₩₩₩
-
+<pre>
+<code>
 package com.company;
 
 import java.io.BufferedReader;
@@ -44,5 +44,5 @@ public class Main {
         return;
     }
 }
-
-₩₩₩
+</code>
+</pre>
