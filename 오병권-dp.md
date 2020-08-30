@@ -1,8 +1,9 @@
 # DP
 
 ## 공통문제
+
 ₩₩₩
-[DP - 암호코드]
+
 package com.company;
 
 import java.io.BufferedReader;
