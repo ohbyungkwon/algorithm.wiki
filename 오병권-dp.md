@@ -2,8 +2,7 @@
 
 ## 공통문제 - 암호코드
 
-<pre>
-<code>
+```
 package com.company;
 
 import java.io.BufferedReader;
@@ -44,9 +43,7 @@ public class Main {
         return;
     }
 }
-</code>
-</pre>
-
+```
 
 ***
 
