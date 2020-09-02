@@ -50,8 +50,7 @@ public class Main {
 
 ## 개인문제 - 가장 긴 감소하는 부분 수열
 
-<pre>
-<code>
+```
 package com.company;
 
 import java.io.BufferedReader;
@@ -91,6 +90,5 @@ public class Main {
         System.out.println(result);
     }
 }
-</code>
-</pre>
+```
 
