@@ -1,1 +1,1 @@
-[Algorithm](Algorithm)
+[Algorithm](Algorithm-1)
