@@ -107,3 +107,34 @@ for i in range(n):
 
 print(len(result))
 ```
+
+## 개인문제 - 이친수
+https://www.acmicpc.net/problem/2193
+
+C++ 풀이
+```
+#include<iostream>
+using namespace std;
+int main()
+{
+	cin.sync_with_stdio(0);
+	cin.tie(0); cout.tie(0);
+	int N; cin >> N;
+	long long arr[91] = { 0 };
+	arr[1] = 1; arr[2] = 1;
+	for (int i = 3; i <= N; i++)
+		arr[i] = arr[i - 1] + arr[i - 2];
+	cout << arr[N] << '\n';
+	return 0;
+}
+```
+python 풀이
+```
+n=int(input())
+arr=[0 for _ in range(91)]
+arr[1]=1
+arr[2]=1
+for i in range(3, n+1):
+    arr[i]=arr[i-1]+arr[i-2]
+print(arr[n])
+```
