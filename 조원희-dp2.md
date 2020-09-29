@@ -40,9 +40,56 @@ https://www.acmicpc.net/problem/12015
 
 C++ 풀이
 ```
+#include<iostream>
+#include<algorithm>
+#include<vector>
+using namespace std;
 
+int main()
+{
+	cin.sync_with_stdio(0);
+	cin.tie(0); cout.tie(0);
+	int N; cin >> N;
+	vector<int> v;
+	for (size_t i = 0; i < N; i++)
+	{
+		int a; cin >> a;
+		if (v.empty() || v[v.size() - 1] < a)
+			v.push_back(a);
+		else
+		{
+			int index = lower_bound(v.begin(), v.end(), a)-v.begin();
+			v[index] = a;
+		}
+	}
+	cout << v.size() << '\n';
+	return 0;
+}
 ```
 python 풀이
 ```
+n=int(input())
+data=list(map(int,input().split()))
 
+result=[]
+
+def lowerBound(start, end, key):
+    while start < end:
+        mid = (start + end) // 2
+        if result[mid] == key:
+            end = mid
+        elif key < result[mid]:
+            end = mid
+        elif result[mid] < key:
+            start = mid + 1
+    return end
+
+for i in range(n):
+    if result ==[] or result[-1]<data[i]:
+        result.append(data[i])
+    else:
+        idx=lowerBound(0,len(result),data[i])
+        result[idx]=data[i]
+
+print(len(result))
 ```
