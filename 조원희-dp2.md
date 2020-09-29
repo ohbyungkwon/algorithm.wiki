@@ -32,7 +32,21 @@ int main()
 
 python 풀이
 ```
+s1 = list(' '+input())
+s2 = list(' '+input())
 
+s1_len=len(s1)
+s2_len=len(s2)
+table = [[0 for _ in range(s2_len)] for _ in range(s1_len)]
+
+for i in range(1,s1_len):
+    for j in range(1,s2_len):
+        if s1[i]==s2[j]:
+            table[i][j]=table[i-1][j-1]+1
+        else:
+            table[i][j]=max(table[i-1][j],table[i][j-1])
+
+print(table[s1_len-1][s2_len-1])
 ```
 
 ## 공통문제 - 가장 긴 증가하는 부분 수열 2
