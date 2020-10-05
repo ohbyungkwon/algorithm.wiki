@@ -115,51 +115,42 @@ public class Main {
         int cnt = Integer.parseInt(br.readLine());
 
         int nums[][] = new int[cnt][3];
-        int dp[][][] = new int[cnt][3][3];
+        int dp[][] = new int[cnt][3];
         int min = 1000000;
         for (int i = 0; i < cnt; i++) {
             StringTokenizer st = new StringTokenizer(br.readLine());
             for (int j = 0; j < 3; j++) {
                 nums[i][j] = Integer.parseInt(st.nextToken());
-                for(int k = 0; k < 3; k++) {
-                    dp[i][j][k] = min;
-                }
+                dp[i][j] = min;
             }
         }
 
         for(int i = 0; i < 3; i++){
-            for(int j = 0; j < 3; j++) {
-                dp[0][i][j] = nums[0][j];
-            }
+            dp[0][i] = nums[0][i];
         }
 
         for (int i = 1; i < cnt; i++) {//행
             for (int j = 0; j < 3; j++) {//열
-                for (int k = 0; k < 3; k++) {//색
-                    int start = dp[i - 1][j][k];
-                    if (k == 0) {
-                        dp[i][j][1] = Math.min(dp[i][j][1], start + nums[i][1]);
-                        dp[i][j][2] = Math.min(dp[i][j][2], start + nums[i][2]);
-                    } else if (k == 1) {
-                        dp[i][j][0] = Math.min(dp[i][j][0], start + nums[i][0]);
-                        dp[i][j][2] = Math.min(dp[i][j][2], start + nums[i][2]);
-                    } else if (k == 2) {
-                        dp[i][j][0] = Math.min(dp[i][j][0], start + nums[i][0]);
-                        dp[i][j][1] = Math.min(dp[i][j][1], start + nums[i][1]);
-                    }
+                int start = dp[i - 1][j];
+                if (j == 0) {
+                    dp[i][1] = Math.min(dp[i][1], start + nums[i][1]);
+                    dp[i][2] = Math.min(dp[i][2], start + nums[i][2]);
+                } else if (j == 1) {
+                    dp[i][0] = Math.min(dp[i][0], start + nums[i][0]);
+                    dp[i][2] = Math.min(dp[i][2], start + nums[i][2]);
+                } else if (j == 2) {
+                    dp[i][0] = Math.min(dp[i][0], start + nums[i][0]);
+                    dp[i][1] = Math.min(dp[i][1], start + nums[i][1]);
                 }
             }
         }
 
         for (int j = 0; j < 3; j++) {
-            for (int k = 0; k < 3; k++) {
-                min = Math.min(min, dp[cnt-1][j][k]);
-            }
+            min = Math.min(min, dp[cnt-1][j]);
         }
 
         System.out.println(min);
     }
 }
-
 ```
 
