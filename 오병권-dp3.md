@@ -36,7 +36,7 @@ class Solution {
 
 
 
-## 개인문제 - 기능 개발
+## 개인문제 - 기능개발
 
 ```
 package com.company;
