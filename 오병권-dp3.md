@@ -36,10 +36,50 @@ class Solution {
 
 
 
-## 개인문제 - 
+## 개인문제 - 기능 개발
 
 ```
+package com.company;
 
+import java.io.IOException;
+import java.util.*;
+
+public class Main {
+    private static int[] progresses = {93, 30, 55};
+    private static int[] speeds = {1, 30, 5};
+
+    private static int[] sol() {
+        List<Integer> result = new ArrayList<Integer>();
+
+        int std = 0;
+        int cnt = 0;
+        while(std < progresses.length){
+            if(progresses[std] >= 100){//배포 가능할 때
+                int skipCnt = 1;//이미 하나는 배포 가능
+                for(int i = std + 1; i < progresses.length; i++){
+                    progresses[i] += speeds[i] * cnt;
+                }//다른 프로그램 작업량 업데이트
+
+                for(int i = std + 1; i < progresses.length; i++){
+                    if(progresses[i] >= 100) skipCnt++;//다른 배포 가능한 작업 카운트
+                    else break;
+                }
+
+                std += skipCnt;
+                cnt = 0;
+                result.add(skipCnt);
+            } else {
+                progresses[std] += speeds[std];
+                cnt++;
+            }
+        }
+        return result.stream().mapToInt(Integer::intValue).toArray();
+    }
+
+    public static void main(String[] args) throws IOException {
+        sol();
+    }
+}
 
 ```
 
