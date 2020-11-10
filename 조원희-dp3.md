@@ -46,6 +46,7 @@ def solution(m, n, puddles):
 
 ## 개인문제 - 여행 가자
 https://www.acmicpc.net/problem/1976
+
 C++ 풀이
 ```
 #include<iostream>
