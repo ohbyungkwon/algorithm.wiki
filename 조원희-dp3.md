@@ -44,11 +44,48 @@ def solution(m, n, puddles):
     return arr[n][m]
 ```
 
-## 개인문제 - 
-
+## 개인문제 - 여행 가자
+https://www.acmicpc.net/problem/1976
 C++ 풀이
 ```
+#include<iostream>
+#include<vector>
+using namespace std;
 
+int main()
+{
+	cin.sync_with_stdio(0);
+	cin.tie(0); cout.tie(0);
+	int N, M; cin >> N >> M;
+	bool arr[200][200];
+	for (int i = 0; i < N; i++)
+		for (int j = 0; j < N; j++)
+			cin >> arr[i][j];
+	for (int i = 0; i < N; i++)
+		arr[i][i] = 1;
+	for (int k = 0; k < N; k++)
+		for (int i = 0; i < N; i++)
+			for (int j = 0; j < N; j++)
+				if (arr[i][k] && arr[k][j])
+					arr[i][j] = 1;
+
+	vector<int> v;
+	for (int i = 0; i < M; i++)
+	{
+		int a; cin >> a;
+		v.push_back(a-1);
+	}
+	for (int i = 0; i < v.size() - 1; i++)
+	{
+		if (!arr[v[i]][v[i + 1]])
+		{
+			cout << "NO" << '\n';
+			return 0;
+		}
+	}
+	cout << "YES" << '\n';
+	return 0;
+}
 ```
 python 풀이
 ```
