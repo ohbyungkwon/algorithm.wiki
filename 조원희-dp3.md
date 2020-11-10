@@ -90,5 +90,31 @@ int main()
 ```
 python 풀이
 ```
+N=int(input())
+M=int(input())
+arr=[[0 for _ in range(N)] for _ in range(N)]
+for i in range(N):
+    a=list(map(int,input().split()))
+    for j in range(N):
+        if i==j:
+            arr[i][j]=1
+        else:
+            arr[i][j]=a[j]
 
+for k in range(N):
+    for i in range(N):
+        for j in range(N):
+            if arr[i][k]==1 and arr[k][j]==1:
+                arr[i][j]=1
+
+c=0
+v=list(map(int,input().split()))
+for i in range(len(v)-1):
+    if arr[v[i]-1][v[i+1]-1]==0:
+        print("NO")
+        c=1
+        break
+
+if c==0:
+    print("YES")
 ```
