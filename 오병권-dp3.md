@@ -83,3 +83,36 @@ public class Main {
 
 ```
 
+## 개인문제 - 전화번호부 목록
+
+```
+
+package Main;
+
+import java.io.IOException;
+
+public class Main {
+	public static Boolean sol(String[] strArr) {
+		for(int i = 0; i < strArr.length - 1; i++) {
+			int stdCode = strArr.hashCode();
+			int len = strArr.length;
+			
+			for(int j = i + 1; j < strArr.length; j++) {
+				if(strArr[j].length() >= len && (strArr[j].substring(0, len).hashCode()) == stdCode) {
+					return false;
+				}else if(strArr[j].length() < len && strArr[i].substring(0, strArr[j].length()).hashCode() == strArr[j].hashCode()) {
+					return false;
+				}
+			}
+		}
+		return true;	
+	}
+	public static void main(String[] args) throws IOException {
+		//["119", "97674223", "1195524421"]
+		String[] strArr = {"119", "97674223", "1195524421"};
+		System.out.println(sol(strArr));
+	}
+}
+
+
+```
