@@ -50,27 +50,30 @@ board[0][?]
 */
 
 int solution(vector<vector<int>> board, vector<int> moves) {
-    vector<int> movesCnt(30);
+    //vector<int> movesCnt(30);
     stack<int> outputs;
     int answer = 0;
     int idx = 0;
     int j = 0;
     int pick = 0;
-    //int a = movesCnt[30];
 
     for(int i=0; i<moves.size(); i++){
         idx = moves[i]-1;
-        j = movesCnt[idx];
-        pick = board[i][j];
-        if(pick==0)
-            continue;
-        if(outputs.empty()==0 && pick==outputs.top()){
-            outputs.pop();
-            answer+=2;
-        }else{
-            outputs.push(pick);    
+        //j = movesCnt[idx];
+
+        for(int j=0; j<board.size(); j++){
+           pick = board[i][j];
+           if(pick==0)
+               continue;
+
+           if(outputs.empty()==0 && pick==outputs.top()){
+               outputs.pop();
+               answer+=2;
+           }else{
+               outputs.push(pick);    
+           }
+           board[i][j] = 0; // 해당 pick에 대한 작업이 완료되면 그 칸의 수를 0으로 변경
         }
-        movesCnt[idx]++;
     }
     return answer;
 }
