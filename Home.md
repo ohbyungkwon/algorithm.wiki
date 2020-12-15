@@ -1,6 +1,6 @@
 ## 알고리즘 스터디
 
-[Algorithm-1](Algorithm)
+[Algorithm-1](1달차)
 
 [Algorithm-2](Algorithm2)
 
