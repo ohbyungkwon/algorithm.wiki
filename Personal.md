@@ -17,3 +17,7 @@
 * [백준 수 찾기](수찾기)
 
 * [백준 소수 찾기](소수찾기)
+
+* [자료구조-ArrayList](ArrayList)
+
+* [자료구조-LinkedList](LinkedList)
