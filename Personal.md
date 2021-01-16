@@ -23,3 +23,5 @@
 * [자료구조-LinkedList](LinkedList)
 
 * [자료구조-Stack](Stack)
+
+* [자료구조-선형/이진탐색](탐색)
