@@ -11,5 +11,5 @@
 ## 알고리즘 개인공부
 [알고리즘](Personal)
 
-## 디지인 패턴
-[디지인패턴](Design_Pattern)
+## 디자인 패턴
+[디자인패턴](Design_Pattern)
